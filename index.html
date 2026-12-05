@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Gongpe | Financial Advisory, Kathmandu</title>
+<meta name="description" content="Gongpe is a financial advisory practice based in Kathmandu, Nepal. Financial modelling, NFRS/IFRS reporting, audit support, tax compliance and accounting systems, delivered through Gongpe Consultants.">
+<link rel="canonical" href="https://gongpe.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Gongpe">
+<meta name="theme-color" content="#0D0D0D">
+
+<!-- Favicons: relative paths so they resolve both locally and on the server.
+     The file itself must sit at the domain root as /favicon.ico for Google. -->
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gongpe">
+<meta property="og:url" content="https://gongpe.com/">
+<meta property="og:title" content="Gongpe | Financial Advisory, Kathmandu">
+<meta property="og:description" content="Financial advisory practice from Kathmandu, Nepal.">
+<meta property="og:image" content="https://gongpe.com/favicon.png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gongpe | Financial Advisory, Kathmandu">
+<meta name="twitter:description" content="Financial advisory practice from Kathmandu, Nepal.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://gongpe.com/#organization",
+  "name": "Gongpe",
+  "url": "https://gongpe.com/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://gongpe.com/favicon.png"
+  },
+  "email": "consultants@gongpe.com",
+  "sameAs": ["https://consultants.gongpe.com/"],
+  "subOrganization": {
+    "@type": "Organization",
+    "name": "Gongpe Consultants",
+    "url": "https://consultants.gongpe.com/"
+  }
+}
+</script>
+
+<style>
+  :root {
+    --ink: #0D0D0D;
+    --paper: #F2F2F2;
+    --green-1: #208C30;
+    --green-2: #59BF2A;
+    --green-3: #74D92B;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dur: 160ms;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+
+  .tri-stripe {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green-1) 0%, var(--green-2) 50%, var(--green-3) 100%);
+    z-index: 10;
+  }
+
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
+            mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding:
+      clamp(1rem, 3vh, 1.5rem)
+      clamp(1.25rem, 4vw, 2.5rem)
+      clamp(0.75rem, 2vh, 1.25rem);
+  }
+
+  /* ---------- Top bar ---------- */
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-top: clamp(0.5rem, 1.5vh, 1rem);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    background: var(--paper);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-mark img { width: 26px; height: 26px; object-fit: contain; }
+
+  .brand-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--paper);
+  }
+
+  .top-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(242, 242, 242, 0.5);
+  }
+
+  /* ---------- Center ---------- */
+  .center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.5rem, 4vh, 4rem) 0;
+    max-width: 56rem;
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green-3);
+    margin: 0 0 clamp(1rem, 2.5vh, 1.75rem);
+  }
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--green-3);
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: var(--paper);
+    margin: 0;
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+  h1 mark {
+    background: transparent;
+    color: var(--green-3);
+    padding: 0;
+  }
+
+  .lede {
+    margin: clamp(1.25rem, 3vh, 2rem) 0 clamp(1.5rem, 3.5vh, 2.5rem);
+    font-size: clamp(1rem, 1.1vw, 1.0625rem);
+    line-height: 1.65;
+    color: rgba(242, 242, 242, 0.68);
+    max-width: 46ch;
+  }
+
+  /* ---------- Enter link ---------- */
+  .enter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 2px;
+    max-width: 32rem;
+    transition:
+      border-color var(--dur) var(--ease),
+      background-color var(--dur) var(--ease);
+  }
+  .enter:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .enter:focus-visible {
+    outline: 2px solid var(--green-3);
+    outline-offset: 3px;
+  }
+
+  .enter-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .enter-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(242, 242, 242, 0.45);
+  }
+  .enter-host {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--paper);
+  }
+
+  .enter-arrow {
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--green-3);
+    flex-shrink: 0;
+    transition: transform 220ms var(--ease);
+  }
+  .enter:hover .enter-arrow { transform: translateX(6px); }
+
+  /* ---------- Footer ---------- */
+  .bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-top: clamp(0.75rem, 2vh, 1.5rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(242, 242, 242, 0.5);
+  }
+  .bottom a {
+    color: rgba(242, 242, 242, 0.65);
+    transition: color var(--dur) var(--ease);
+  }
+  .bottom a:hover { color: var(--paper); }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 560px) {
+    .top-meta { display: none; }
+    .enter {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 1.25rem;
+    }
+    .enter-arrow { display: none; }
+    .bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="tri-stripe" aria-hidden="true"></div>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<div class="page">
+
+  <header class="top">
+    <a href="/" class="brand" aria-label="Gongpe, home">
+      <span class="brand-mark"><img src="favicon.png" alt="" width="26" height="26"></span>
+      <span class="brand-name">Gongpe</span>
+    </a>
+    <span class="top-meta">Kathmandu &middot; Nepal</span>
+  </header>
+
+  <main class="center">
+    <p class="kicker">
+      <span class="kicker-dot" aria-hidden="true"></span>
+      Gongpe Consultants
+    </p>
+
+    <h1>Your financials should <mark>tell</mark> you what to do next.</h1>
+
+    <p class="lede">
+      A financial advisory practice from Kathmandu, Nepal. Financial modelling,
+      NFRS/IFRS reporting, audit execution support, tax compliance, and accounting
+      systems design.
+    </p>
+
+    <a href="https://consultants.gongpe.com/" class="enter" aria-label="Enter consultants.gongpe.com">
+      <span class="enter-meta">
+        <span class="enter-label">Enter</span>
+        <span class="enter-host">consultants.gongpe.com</span>
+      </span>
+      <span class="enter-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  </main>
+
+  <footer class="bottom">
+    <a href="mailto:consultants@gongpe.com">consultants@gongpe.com</a>
+    <span>&copy; 2026 Gongpe</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
