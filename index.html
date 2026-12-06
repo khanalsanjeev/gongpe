@@ -11,8 +11,6 @@
 <meta name="author" content="Gongpe">
 <meta name="theme-color" content="#0D0D0D">
 
-<!-- Favicons: relative paths so they resolve both locally and on the server.
-     The file itself must sit at the domain root as /favicon.ico for Google. -->
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
@@ -64,13 +62,8 @@
     --dur: 160ms;
   }
 
-  *, *::before, *::after {
-    box-sizing: border-box;
-  }
-
-  html {
-    -webkit-text-size-adjust: 100%;
-  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
 
   body {
     margin: 0;
@@ -155,6 +148,45 @@
     color: var(--paper);
   }
 
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .tabs {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .tab {
+    position: relative;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(242, 242, 242, 0.55);
+    padding: 0.5rem 0;
+    transition: color var(--dur) var(--ease);
+  }
+  .tab:hover { color: var(--paper); }
+
+  .tab::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1px;
+    background: var(--green-3);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms var(--ease);
+  }
+  .tab:hover::after { transform: scaleX(1); }
+  .tab[aria-current="page"] { color: var(--paper); }
+  .tab[aria-current="page"]::after { transform: scaleX(1); }
+
   .top-meta {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.6875rem;
@@ -164,16 +196,34 @@
     color: rgba(242, 242, 242, 0.5);
   }
 
-  /* ---------- Center ---------- */
-  .center {
+  /* ---------- Views ---------- */
+  .views {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .view {
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: clamp(1.5rem, 4vh, 4rem) 0;
-    max-width: 56rem;
+    padding: clamp(1.5rem, 4vh, 3rem) 0;
+    min-height: 0;
+  }
+  .view[hidden] { display: none; }
+
+  .view:not([hidden]) {
+    animation: viewIn 220ms var(--ease);
   }
 
+  @keyframes viewIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ---------- Shared kicker ---------- */
   .kicker {
     display: inline-flex;
     align-items: center;
@@ -194,7 +244,13 @@
     flex-shrink: 0;
   }
 
-  h1 {
+  /* ---------- Home view ---------- */
+  .home-content {
+    width: 100%;
+    max-width: 56rem;
+  }
+
+  .home-content h1 {
     font-family: 'Space Grotesk', sans-serif;
     font-size: clamp(2.25rem, 5.5vw, 4.25rem);
     font-weight: 700;
@@ -205,7 +261,7 @@
     max-width: 16ch;
     text-wrap: balance;
   }
-  h1 mark {
+  .home-content h1 mark {
     background: transparent;
     color: var(--green-3);
     padding: 0;
@@ -219,26 +275,28 @@
     max-width: 46ch;
   }
 
-  /* ---------- Enter link ---------- */
+  /* ---------- Enter CTA ---------- */
   .enter {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    padding: 1.25rem 1.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 1.1rem 1.4rem;
+    border: 1px solid var(--green-3);
     border-radius: 2px;
     max-width: 32rem;
+    background: var(--green-3);
+    color: var(--ink);
     transition:
-      border-color var(--dur) var(--ease),
-      background-color var(--dur) var(--ease);
+      background-color var(--dur) var(--ease),
+      color var(--dur) var(--ease);
   }
   .enter:hover {
-    border-color: rgba(255, 255, 255, 0.4);
-    background: rgba(255, 255, 255, 0.02);
+    background: transparent;
+    color: var(--green-3);
   }
   .enter:focus-visible {
-    outline: 2px solid var(--green-3);
+    outline: 2px solid var(--paper);
     outline-offset: 3px;
   }
 
@@ -254,24 +312,89 @@
     font-weight: 500;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: rgba(242, 242, 242, 0.45);
+    color: rgba(13, 13, 13, 0.6);
+    transition: color var(--dur) var(--ease);
   }
   .enter-host {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.9375rem;
     font-weight: 500;
     letter-spacing: 0.01em;
-    color: var(--paper);
+    color: var(--ink);
+    transition: color var(--dur) var(--ease);
   }
+  .enter:hover .enter-label { color: rgba(116, 217, 43, 0.6); }
+  .enter:hover .enter-host { color: var(--green-3); }
 
   .enter-arrow {
     font-size: 1.25rem;
     line-height: 1;
-    color: var(--green-3);
+    color: var(--ink);
     flex-shrink: 0;
-    transition: transform 220ms var(--ease);
+    transition: transform 220ms var(--ease), color var(--dur) var(--ease);
   }
-  .enter:hover .enter-arrow { transform: translateX(6px); }
+  .enter:hover .enter-arrow {
+    color: var(--green-3);
+    transform: translateX(6px);
+  }
+
+  /* ---------- About view ---------- */
+  .about-content {
+    width: 100%;
+    max-width: 1080px;
+  }
+
+  .about-head {
+    margin-bottom: clamp(1.5rem, 3.5vh, 2.5rem);
+  }
+
+  .about-head h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    color: var(--paper);
+    margin: 0;
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+
+  .about-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .about-body p {
+    margin: 0 0 1rem;
+    font-size: clamp(0.9375rem, 1vw, 1.0625rem);
+    line-height: 1.7;
+    color: rgba(242, 242, 242, 0.82);
+  }
+  .about-body p:last-child { margin-bottom: 0; }
+
+  .about-body .lead-in {
+    color: rgba(242, 242, 242, 0.55);
+    font-size: 0.9375rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .word { color: var(--green-3); }
+
+  .about-spine { align-self: end; }
+
+  .closing {
+    margin: 0;
+    padding-top: clamp(1rem, 2.5vh, 1.5rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+  }
 
   /* ---------- Footer ---------- */
   .bottom {
@@ -295,21 +418,28 @@
   }
   .bottom a:hover { color: var(--paper); }
 
-  /* ---------- Small screens ---------- */
-  @media (max-width: 560px) {
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .about-cols {
+      grid-template-columns: 1fr;
+      gap: clamp(1.5rem, 4vh, 2.5rem);
+    }
+    .about-spine { align-self: start; }
+  }
+
+  @media (max-width: 640px) {
     .top-meta { display: none; }
+  }
+
+  @media (max-width: 480px) {
     .enter {
       flex-direction: column;
       align-items: flex-start;
-      gap: 0.85rem;
-      padding: 1.25rem;
+      gap: 0.5rem;
+      padding: 1rem 1.25rem;
     }
     .enter-arrow { display: none; }
-    .bottom {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
+    .tabs { gap: 1.1rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -328,34 +458,78 @@
 <div class="page">
 
   <header class="top">
-    <a href="/" class="brand" aria-label="Gongpe, home">
+    <a href="#home" class="brand" aria-label="Gongpe, home">
       <span class="brand-mark"><img src="favicon.png" alt="" width="26" height="26"></span>
       <span class="brand-name">Gongpe</span>
     </a>
-    <span class="top-meta">Kathmandu &middot; Nepal</span>
+    <div class="top-right">
+      <nav class="tabs" aria-label="Sections">
+        <a href="#home" class="tab" data-tab="home">Home</a>
+        <a href="#about" class="tab" data-tab="about">About</a>
+      </nav>
+      <span class="top-meta">Kathmandu &middot; Nepal</span>
+    </div>
   </header>
 
-  <main class="center">
-    <p class="kicker">
-      <span class="kicker-dot" aria-hidden="true"></span>
-      Gongpe Consultants
-    </p>
+  <main class="views">
 
-    <h1>Your financials should <mark>tell</mark> you what to do next.</h1>
+    <!-- ============ HOME ============ -->
+    <section class="view view-home" data-view="home" aria-label="Home">
+      <div class="home-content">
+        <p class="kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          Gongpe Consultants
+        </p>
 
-    <p class="lede">
-      A financial advisory practice from Kathmandu, Nepal. Financial modelling,
-      NFRS/IFRS reporting, audit execution support, tax compliance, and accounting
-      systems design.
-    </p>
+        <h1>Your financials should <mark>tell</mark> you what to do next.</h1>
 
-    <a href="https://consultants.gongpe.com/" class="enter" aria-label="Enter consultants.gongpe.com">
-      <span class="enter-meta">
-        <span class="enter-label">Enter</span>
-        <span class="enter-host">consultants.gongpe.com</span>
-      </span>
-      <span class="enter-arrow" aria-hidden="true">&rarr;</span>
-    </a>
+        <p class="lede">
+          A financial advisory practice from Kathmandu, Nepal. Financial modelling,
+          NFRS/IFRS reporting, audit execution support, tax compliance, and accounting
+          systems design.
+        </p>
+
+        <a href="https://consultants.gongpe.com/" class="enter" aria-label="Enter consultants.gongpe.com">
+          <span class="enter-meta">
+            <span class="enter-label">Enter</span>
+            <span class="enter-host">consultants.gongpe.com</span>
+          </span>
+          <span class="enter-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="view view-about" data-view="about" aria-label="About" hidden>
+      <div class="about-content">
+
+        <div class="about-head">
+          <p class="kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            The story behind Gongpe
+          </p>
+          <h1>Gongpe is a made-up word. That was intentional.</h1>
+        </div>
+
+        <div class="about-cols">
+          <div class="about-body">
+            <p class="lead-in">It draws from two ideas.</p>
+
+            <p>The first is the sound of a <span class="word">gong</span>: clear, resonant, and impossible to ignore. It is a call to attention, a signal that something important deserves notice.</p>
+
+            <p>The second is <span class="word">gompa</span>, a place set apart from everyday noise, traditionally a space for reflection, focus, and practice. It is a place for deep thought, careful examination, and dedicated work.</p>
+
+            <p>Together, these ideas form the foundation of Gongpe. First, recognise the signals that matter. Then examine them deeply, develop understanding, and turn that understanding into meaningful work.</p>
+          </div>
+
+          <div class="about-spine">
+            <p class="closing">Gongpe represents the journey from attention to understanding, and from understanding to action.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
   <footer class="bottom">
@@ -364,6 +538,44 @@
   </footer>
 
 </div>
+
+<script>
+(function () {
+  'use strict';
+
+  var tabs = document.querySelectorAll('.tab');
+  var views = document.querySelectorAll('.view');
+
+  var titles = {
+    home: 'Gongpe | Financial Advisory, Kathmandu',
+    about: 'The story behind Gongpe | Gongpe'
+  };
+
+  function activate(name) {
+    for (var i = 0; i < views.length; i++) {
+      views[i].hidden = views[i].dataset.view !== name;
+    }
+    for (var j = 0; j < tabs.length; j++) {
+      if (tabs[j].dataset.tab === name) {
+        tabs[j].setAttribute('aria-current', 'page');
+      } else {
+        tabs[j].removeAttribute('aria-current');
+      }
+    }
+    if (titles[name]) {
+      document.title = titles[name];
+    }
+  }
+
+  function fromHash() {
+    var hash = (location.hash || '').replace('#', '');
+    activate(hash === 'about' ? 'about' : 'home');
+  }
+
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
 
 </body>
 </html>
