@@ -4,31 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Gongpe | Financial Advisory, Kathmandu</title>
-<meta name="description" content="Gongpe is a financial advisory practice based in Kathmandu, Nepal. Financial modelling, NFRS/IFRS reporting, audit support, tax compliance and accounting systems, delivered through Gongpe Consultants.">
+<title>Gongpe | Attention, Understanding, Action</title>
+<meta name="description" content="Gongpe is a Kathmandu-based group. Under the name: Gongpe Consultants (financial advisory) and Gongpe Technologies (Nepal Venture, 1Pana Accounting).">
 <link rel="canonical" href="https://gongpe.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Gongpe">
-<meta name="theme-color" content="#0D0D0D">
+<meta name="theme-color" content="#F2F2F2">
 
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gongpe">
 <meta property="og:url" content="https://gongpe.com/">
-<meta property="og:title" content="Gongpe | Financial Advisory, Kathmandu">
-<meta property="og:description" content="Financial advisory practice from Kathmandu, Nepal.">
-<meta property="og:image" content="https://gongpe.com/favicon.png">
+<meta property="og:title" content="Gongpe — Attention, understanding, action">
+<meta property="og:description" content="A Kathmandu-based group building ventures across advisory, technology, capital, and accounting.">
+<meta property="og:image" content="https://gongpe.com/icon.png">
 
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Gongpe | Financial Advisory, Kathmandu">
-<meta name="twitter:description" content="Financial advisory practice from Kathmandu, Nepal.">
+<meta name="twitter:title" content="Gongpe — Attention, understanding, action">
+<meta name="twitter:description" content="A Kathmandu-based group building ventures across advisory, technology, capital, and accounting.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link href="./styles.css" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -37,543 +39,325 @@
   "@id": "https://gongpe.com/#organization",
   "name": "Gongpe",
   "url": "https://gongpe.com/",
-  "logo": {
-    "@type": "ImageObject",
-    "url": "https://gongpe.com/favicon.png"
-  },
+  "logo": { "@type": "ImageObject", "url": "https://gongpe.com/icon.png" },
   "email": "consultants@gongpe.com",
-  "sameAs": ["https://consultants.gongpe.com/"],
-  "subOrganization": {
-    "@type": "Organization",
-    "name": "Gongpe Consultants",
-    "url": "https://consultants.gongpe.com/"
-  }
+  "address": { "@type": "PostalAddress", "addressLocality": "Kathmandu", "addressRegion": "Bagmati", "addressCountry": "NP" },
+  "subOrganization": [
+    { "@type": "Organization", "name": "Gongpe Consultants", "url": "https://consultants.gongpe.com/" },
+    { "@type": "Organization", "name": "Gongpe Technologies" }
+  ]
 }
 </script>
-
-<style>
-  :root {
-    --ink: #0D0D0D;
-    --paper: #F2F2F2;
-    --green-1: #208C30;
-    --green-2: #59BF2A;
-    --green-3: #74D92B;
-    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    --dur: 160ms;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-
-  body {
-    margin: 0;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  img { display: block; max-width: 100%; height: auto; }
-  a { color: inherit; text-decoration: none; }
-
-  .tri-stripe {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--green-1) 0%, var(--green-2) 50%, var(--green-3) 100%);
-    z-index: 10;
-  }
-
-  .grid-bg {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px);
-    background-size: 64px 64px;
-    -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
-            mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
-    z-index: 0;
-  }
-
-  .page {
-    position: relative;
-    z-index: 1;
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    padding:
-      clamp(1rem, 3vh, 1.5rem)
-      clamp(1.25rem, 4vw, 2.5rem)
-      clamp(0.75rem, 2vh, 1.25rem);
-  }
-
-  /* ---------- Top bar ---------- */
-  .top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding-top: clamp(0.5rem, 1.5vh, 1rem);
-  }
-
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .brand-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 6px;
-    background: var(--paper);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .brand-mark img { width: 26px; height: 26px; object-fit: contain; }
-
-  .brand-name {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--paper);
-  }
-
-  .top-right {
-    display: flex;
-    align-items: center;
-    gap: clamp(1.25rem, 3vw, 2.25rem);
-  }
-
-  .tabs {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-  }
-
-  .tab {
-    position: relative;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(242, 242, 242, 0.55);
-    padding: 0.5rem 0;
-    transition: color var(--dur) var(--ease);
-  }
-  .tab:hover { color: var(--paper); }
-
-  .tab::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 1px;
-    background: var(--green-3);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 220ms var(--ease);
-  }
-  .tab:hover::after { transform: scaleX(1); }
-  .tab[aria-current="page"] { color: var(--paper); }
-  .tab[aria-current="page"]::after { transform: scaleX(1); }
-
-  .top-meta {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(242, 242, 242, 0.5);
-  }
-
-  /* ---------- Views ---------- */
-  .views {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  .view {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: clamp(1.5rem, 4vh, 3rem) 0;
-    min-height: 0;
-  }
-  .view[hidden] { display: none; }
-
-  .view:not([hidden]) {
-    animation: viewIn 220ms var(--ease);
-  }
-
-  @keyframes viewIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to   { opacity: 1; transform: none; }
-  }
-
-  /* ---------- Shared kicker ---------- */
-  .kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--green-3);
-    margin: 0 0 clamp(1rem, 2.5vh, 1.75rem);
-  }
-  .kicker-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--green-3);
-    border-radius: 999px;
-    flex-shrink: 0;
-  }
-
-  /* ---------- Home view ---------- */
-  .home-content {
-    width: 100%;
-    max-width: 56rem;
-  }
-
-  .home-content h1 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(2.25rem, 5.5vw, 4.25rem);
-    font-weight: 700;
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-    color: var(--paper);
-    margin: 0;
-    max-width: 16ch;
-    text-wrap: balance;
-  }
-  .home-content h1 mark {
-    background: transparent;
-    color: var(--green-3);
-    padding: 0;
-  }
-
-  .lede {
-    margin: clamp(1.25rem, 3vh, 2rem) 0 clamp(1.5rem, 3.5vh, 2.5rem);
-    font-size: clamp(1rem, 1.1vw, 1.0625rem);
-    line-height: 1.65;
-    color: rgba(242, 242, 242, 0.68);
-    max-width: 46ch;
-  }
-
-  /* ---------- Enter CTA ---------- */
-  .enter {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding: 1.1rem 1.4rem;
-    border: 1px solid var(--green-3);
-    border-radius: 2px;
-    max-width: 32rem;
-    background: var(--green-3);
-    color: var(--ink);
-    transition:
-      background-color var(--dur) var(--ease),
-      color var(--dur) var(--ease);
-  }
-  .enter:hover {
-    background: transparent;
-    color: var(--green-3);
-  }
-  .enter:focus-visible {
-    outline: 2px solid var(--paper);
-    outline-offset: 3px;
-  }
-
-  .enter-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    min-width: 0;
-  }
-  .enter-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.625rem;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(13, 13, 13, 0.6);
-    transition: color var(--dur) var(--ease);
-  }
-  .enter-host {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    color: var(--ink);
-    transition: color var(--dur) var(--ease);
-  }
-  .enter:hover .enter-label { color: rgba(116, 217, 43, 0.6); }
-  .enter:hover .enter-host { color: var(--green-3); }
-
-  .enter-arrow {
-    font-size: 1.25rem;
-    line-height: 1;
-    color: var(--ink);
-    flex-shrink: 0;
-    transition: transform 220ms var(--ease), color var(--dur) var(--ease);
-  }
-  .enter:hover .enter-arrow {
-    color: var(--green-3);
-    transform: translateX(6px);
-  }
-
-  /* ---------- About view ---------- */
-  .about-content {
-    width: 100%;
-    max-width: 1080px;
-  }
-
-  .about-head {
-    margin-bottom: clamp(1.5rem, 3.5vh, 2.5rem);
-  }
-
-  .about-head h1 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-    color: var(--paper);
-    margin: 0;
-    max-width: 22ch;
-    text-wrap: balance;
-  }
-
-  .about-cols {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: clamp(2rem, 4vw, 4rem);
-  }
-
-  .about-body p {
-    margin: 0 0 1rem;
-    font-size: clamp(0.9375rem, 1vw, 1.0625rem);
-    line-height: 1.7;
-    color: rgba(242, 242, 242, 0.82);
-  }
-  .about-body p:last-child { margin-bottom: 0; }
-
-  .about-body .lead-in {
-    color: rgba(242, 242, 242, 0.55);
-    font-size: 0.9375rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .word { color: var(--green-3); }
-
-  .about-spine { align-self: end; }
-
-  .closing {
-    margin: 0;
-    padding-top: clamp(1rem, 2.5vh, 1.5rem);
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: -0.02em;
-    color: var(--paper);
-  }
-
-  /* ---------- Footer ---------- */
-  .bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    padding-top: clamp(0.75rem, 2vh, 1.5rem);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: rgba(242, 242, 242, 0.5);
-  }
-  .bottom a {
-    color: rgba(242, 242, 242, 0.65);
-    transition: color var(--dur) var(--ease);
-  }
-  .bottom a:hover { color: var(--paper); }
-
-  /* ---------- Responsive ---------- */
-  @media (max-width: 860px) {
-    .about-cols {
-      grid-template-columns: 1fr;
-      gap: clamp(1.5rem, 4vh, 2.5rem);
-    }
-    .about-spine { align-self: start; }
-  }
-
-  @media (max-width: 640px) {
-    .top-meta { display: none; }
-  }
-
-  @media (max-width: 480px) {
-    .enter {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.5rem;
-      padding: 1rem 1.25rem;
-    }
-    .enter-arrow { display: none; }
-    .tabs { gap: 1.1rem; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-</style>
 </head>
-<body>
 
-<div class="tri-stripe" aria-hidden="true"></div>
-<div class="grid-bg" aria-hidden="true"></div>
+<body id="top">
 
-<div class="page">
+<a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="top">
-    <a href="#home" class="brand" aria-label="Gongpe, home">
-      <span class="brand-mark"><img src="favicon.png" alt="" width="26" height="26"></span>
-      <span class="brand-name">Gongpe</span>
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <div class="tri-stripe" aria-hidden="true"></div>
+  <div class="container header-inner">
+    <a href="#top" class="brand" aria-label="Gongpe, home">
+      <span class="brand-mark"><img src="icon.png" alt="" width="26" height="26"></span>
+      <span>Gongpe</span>
     </a>
-    <div class="top-right">
-      <nav class="tabs" aria-label="Sections">
-        <a href="#home" class="tab" data-tab="home">Home</a>
-        <a href="#about" class="tab" data-tab="about">About</a>
-      </nav>
-      <span class="top-meta">Kathmandu &middot; Nepal</span>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="#branches">Branches</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="https://consultants.gongpe.com/" class="nav-ext">Consultants <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <button id="menu-toggle" class="menu-toggle" type="button"
+            aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0A1E3D" stroke-width="1.6" stroke-linecap="round">
+        <path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-nav" class="mobile-nav" data-open="false">
+    <div class="container">
+      <a href="#branches">Branches</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="https://consultants.gongpe.com/" class="nav-ext">Consultants ↗</a>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main class="views">
+<main id="main">
 
-    <!-- ============ HOME ============ -->
-    <section class="view view-home" data-view="home" aria-label="Home">
-      <div class="home-content">
-        <p class="kicker">
-          <span class="kicker-dot" aria-hidden="true"></span>
-          Gongpe Consultants
+<!-- ============ HERO ============ -->
+<section class="band-light hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <p class="hero-eyebrow">
+      <span class="dot" aria-hidden="true"></span>
+      Gongpe &middot; Kathmandu, Nepal
+    </p>
+
+    <div class="hero-main">
+      <h1>Attention. Understanding. <mark>Action.</mark></h1>
+      <div class="hero-side">
+        <p class="hero-lede">
+          Gongpe is a Kathmandu-based group. Under the name sit two branches: Gongpe Consultants,
+          a financial advisory practice, and Gongpe Technologies, which builds and backs ventures.
+          The first ventures are Nepal Venture, connecting Nepal's startups with capital, and
+          1Pana Accounting, a managed accounting platform for Nepali SMEs.
         </p>
+        <div class="hero-cta">
+          <a href="#branches" class="btn btn-primary">Explore the group</a>
+          <a href="https://consultants.gongpe.com/" class="btn btn-ghost-dark">consultants.gongpe.com</a>
+        </div>
+      </div>
+    </div>
 
-        <h1>Your financials should <mark>tell</mark> you what to do next.</h1>
+    <div class="hero-foot" aria-hidden="true">
+      <span>Financial advisory</span>
+      <span>Technology</span>
+      <span>Capital</span>
+      <span>Accounting</span>
+    </div>
+  </div>
+</section>
 
-        <p class="lede">
-          A financial advisory practice from Kathmandu, Nepal. Financial modelling,
-          NFRS/IFRS reporting, audit execution support, tax compliance, and accounting
-          systems design.
+<!-- ============ 01 · BRANCHES ============ -->
+<section id="branches" class="band-light">
+  <div class="container">
+    <div class="section-rule">
+      <span class="section-tag">01 &middot; Under Gongpe</span>
+      <span class="line" aria-hidden="true"></span>
+    </div>
+
+    <div class="split">
+      <aside class="split-aside reveal">
+        <h2 class="section-title">The name holds more than one thing</h2>
+        <p class="section-lede">
+          Gongpe is not a single practice. It is the name two branches operate under, each built on
+          the same standard. The list below is current; more will follow.
         </p>
+      </aside>
 
-        <a href="https://consultants.gongpe.com/" class="enter" aria-label="Enter consultants.gongpe.com">
-          <span class="enter-meta">
-            <span class="enter-label">Enter</span>
-            <span class="enter-host">consultants.gongpe.com</span>
+      <div class="branches reveal">
+        <a class="branch" href="https://consultants.gongpe.com/" target="_blank" rel="noopener">
+          <span class="branch-num">01</span>
+          <span class="branch-body">
+            <span class="branch-name">Gongpe Consultants</span>
+            <span class="branch-desc">
+              Financial advisory for founders and finance teams. Financial modelling, NFRS/IFRS
+              reporting, audit execution support, tax compliance, and accounting systems design.
+            </span>
+            <span class="branch-host">consultants.gongpe.com</span>
           </span>
-          <span class="enter-arrow" aria-hidden="true">&rarr;</span>
+          <span class="branch-arrow" aria-hidden="true">&rarr;</span>
         </a>
+
+        <a class="branch branch--group" target="_blank" rel="noopener">
+          <span class="branch-num">02</span>
+          <span class="branch-body">
+            <span class="branch-name">Gongpe Technologies</span>
+            <span class="branch-desc">
+              The technology arm. Builds and backs ventures that make business clearer for Nepali
+              companies.
+            </span>
+            <span class="branch-host">tech.gongpe.com</span>
+          </span>
+          
+        </a>
+
+        <div class="ventures">
+          <a class="venture" href="https://nepalventure.com/" target="_blank" rel="noopener">
+            <span class="venture-num">02.1</span>
+            <span class="venture-body">
+              <span class="venture-name">Nepal Venture</span>
+              <span class="venture-desc">Connecting Nepal's startups with capital.</span>
+              <span class="venture-host">nepalventure.com</span>
+            </span>
+            <span class="branch-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a class="venture" href="https://1pana.com/" target="_blank" rel="noopener">
+            <span class="venture-num">02.2</span>
+            <span class="venture-body">
+              <span class="venture-name">1Pana Accounting</span>
+              <span class="venture-desc">A managed accounting platform for Nepali SMEs.</span>
+              <span class="venture-host">1pana.com</span>
+            </span>
+            <span class="branch-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="view view-about" data-view="about" aria-label="About" hidden>
-      <div class="about-content">
+<!-- ============ 02 · ABOUT ============ -->
+<section id="about" class="band-light">
+  <div class="container">
+    <div class="section-rule">
+      <span class="section-tag">02 &middot; The name</span>
+      <span class="line" aria-hidden="true"></span>
+    </div>
 
-        <div class="about-head">
-          <p class="kicker">
-            <span class="kicker-dot" aria-hidden="true"></span>
-            The story behind Gongpe
+    <div class="about-split">
+      <div class="about-main reveal">
+        <h2 class="section-title">Gongpe is a made-up word.<br>That was intentional.</h2>
+
+        <div class="about-body">
+          <p class="lead-in">It draws from two ideas.</p>
+
+          <p>
+            The first is the sound of a <span class="word">gong</span>: clear, resonant, and
+            impossible to ignore. It is a call to attention, a signal that something important
+            deserves notice.
           </p>
-          <h1>Gongpe is a made-up word. That was intentional.</h1>
+
+          <p>
+            The second is <span class="word">gompa</span>: a place set apart from everyday noise,
+            traditionally a space for reflection, focus, and practice. It is a place for deep
+            thought, careful examination, and dedicated work.
+          </p>
+
+          <p>
+            Together they form the foundation of the group. First, recognise the signals that
+            matter. Then examine them deeply, develop understanding, and turn that understanding
+            into work that holds.
+          </p>
         </div>
-
-        <div class="about-cols">
-          <div class="about-body">
-            <p class="lead-in">It draws from two ideas.</p>
-
-            <p>The first is the sound of a <span class="word">gong</span>: clear, resonant, and impossible to ignore. It is a call to attention, a signal that something important deserves notice.</p>
-
-            <p>The second is <span class="word">gompa</span>: a place set apart from everyday noise, traditionally a space for reflection, focus, and practice. It is a place for deep thought, careful examination, and dedicated work.</p>
-
-            <p>Together, these ideas form the foundation of Gongpe. First, recognise the signals that matter. Then examine them deeply, develop understanding, and turn that understanding into meaningful work.</p>
-          </div>
-
-          <div class="about-spine">
-            <p class="closing">Gongpe represents the journey from attention to understanding, and from understanding to action.</p>
-          </div>
-        </div>
-
       </div>
-    </section>
 
-  </main>
+      <aside class="about-aside reveal">
+        <p class="closing">
+          Gongpe represents the journey from attention to understanding, and from understanding to
+          action.
+        </p>
+        <p class="about-note">
+          Gongpe Consultants and Gongpe Technologies are the first two branches. Each is built on
+          the same idea. The name does not describe a category. It describes a standard.
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
 
-  <footer class="bottom">
-    <a href="mailto:consultants@gongpe.com">consultants@gongpe.com</a>
-    <span>&copy; 2026 Gongpe</span>
-  </footer>
+<!-- ============ 03 · CONTACT ============ -->
+<section id="contact" class="band-tint">
+  <div class="container">
+    <div class="section-rule">
+      <span class="section-tag">03 &middot; Contact</span>
+      <span class="line" aria-hidden="true"></span>
+    </div>
 
-</div>
+    <div class="contact-split">
+      <div class="reveal">
+        <h2>Start a conversation</h2>
+        <p class="contact-lede">
+          Whether the question is about the group, a branch, or a venture, a short note is enough
+          to start. We will point you to the right place, or say honestly if we are not the fit.
+        </p>
+        <a href="mailto:consultants@gongpe.com" class="btn btn-on-navy">Email Gongpe</a>
+      </div>
+
+      <div class="contact-meta reveal">
+        <div class="contact-meta-item">
+          <p>Email</p>
+          <a href="mailto:consultants@gongpe.com">consultants@gongpe.com</a>
+        </div>
+        <div class="contact-meta-item">
+          <p>Location</p>
+          <span>Kathmandu, Bagmati, Nepal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark"><img src="icon.png" alt="" width="26" height="26"></span>
+          <span>Gongpe</span>
+        </div>
+        <p class="footer-desc">
+          A Kathmandu-based group. Financial advisory, technology, capital, and accounting.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="https://consultants.gongpe.com/">Consultants</a>
+        <a href="https://nepalventure.com/">Nepal Venture</a>
+        <a href="https://1pana.com/">1Pana Accounting</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 Gongpe</p>
+      <p class="footer-disclaimer">
+        Information stated here is general, not specific professional advice. Each branch and
+        venture operates under its own terms.
+      </p>
+    </div>
+  </div>
+</footer>
 
 <script>
 (function () {
   'use strict';
 
-  var tabs = document.querySelectorAll('.tab');
-  var views = document.querySelectorAll('.view');
+  var toggle = document.getElementById('menu-toggle');
+  var mobileNav = document.getElementById('mobile-nav');
 
-  var titles = {
-    home: 'Gongpe | Financial Advisory, Kathmandu',
-    about: 'The story behind Gongpe | Gongpe'
-  };
-
-  function activate(name) {
-    for (var i = 0; i < views.length; i++) {
-      views[i].hidden = views[i].dataset.view !== name;
-    }
-    for (var j = 0; j < tabs.length; j++) {
-      if (tabs[j].dataset.tab === name) {
-        tabs[j].setAttribute('aria-current', 'page');
-      } else {
-        tabs[j].removeAttribute('aria-current');
-      }
-    }
-    if (titles[name]) {
-      document.title = titles[name];
-    }
+  function closeNav() {
+    if (!toggle || !mobileNav) return;
+    toggle.setAttribute('aria-expanded', 'false');
+    mobileNav.dataset.open = 'false';
   }
 
-  function fromHash() {
-    var hash = (location.hash || '').replace('#', '');
-    activate(hash === 'about' ? 'about' : 'home');
+  if (toggle && mobileNav) {
+    toggle.addEventListener('click', function () {
+      var open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      mobileNav.dataset.open = String(!open);
+    });
+    mobileNav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) closeNav();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeNav();
+    });
+    var mq = window.matchMedia('(min-width: 900px)');
+    var onMq = function (e) { if (e.matches) closeNav(); };
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+    else if (mq.addListener) mq.addListener(onMq);
   }
 
-  window.addEventListener('hashchange', fromHash);
-  fromHash();
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+  }
 })();
 </script>
 
