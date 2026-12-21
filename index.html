@@ -439,18 +439,24 @@
       color: var(--ink-700);
     }
 
+    /* Venture action: solid red button */
     .venture-link {
       margin-top: 1.5rem;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: .5rem;
+      min-height: 3rem;
+      padding: 0 1.5rem;
+      border-radius: .5rem;
+      background: var(--brand-600);
+      color: #fff;
       font-size: .875rem;
       font-weight: 600;
-      color: var(--ink-950);
-      transition: color .2s ease;
+      transition: background-color .2s ease;
     }
-    .venture-link:hover { color: var(--brand-600); }
-    .venture-link svg { width: 1rem; height: 1rem; }
+    .venture-link:hover { background: var(--brand-700); }
+    .venture-link svg { width: 1rem; height: 1rem; flex-shrink: 0; }
 
     /* ================= Approach ================= */
     .approach {
