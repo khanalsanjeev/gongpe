@@ -7,66 +7,98 @@
   <meta name="theme-color" content="#0A0A0B" />
   <title>Gongpe Group | Enabling Progress Through Enterprise</title>
 
-  <!-- Favicon: white circular background so both the red G and black chevron stay visible in light and dark tabs -->
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%201000'%3E%3Ccircle%20cx='500'%20cy='500'%20r='500'%20fill='%23FFFFFF'/%3E%3Cg%20transform='translate(0%2037)'%3E%3Cpath%20fill='%23D62828'%20d='M826%20168%20L700%20300%20L482%20300%20A172%20172%200%200%200%20482%20644%20L580%20644%20L580%20762%20A307%20307%200%201%201%20525%20165%20Z'/%3E%3Cpath%20fill='%23141416'%20d='M450%20525%20L595%20385%20L810%20385%20L810%20595%20L665%20745%20L665%20525%20Z'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%201000'%3E%3Ccircle%20cx='500'%20cy='500'%20r='500'%20fill='%23FFFFFF'/%3E%3Cg%20transform='translate(0%2037)'%3E%3Cpath%20fill='%23D62828'%20d='M826%20168%20L700%20300%20L482%20300%20A172%20172%200%200%200%20482%20644%20L580%20644%20L580%20762%20A307%20307%200%201%201%20525%20165%20Z'/%3E%3Cpath%20fill='%23141416'%20d='M450%20525%20L595%20385%20L810%20385%20L810%20595%20L665%20745%20L665%20525%20Z'/%3E%3C/g%3E%3C/svg%3E" />
 
-  <!-- Optional PNG fallback for older Safari / iOS home screen.
-       Save a 180x180 PNG as apple-touch-icon.png next to this file, then uncomment:
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  -->
-
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            brand: {
-              50:  '#FDF4F4',
-              100: '#FBE5E5',
-              200: '#F7C8C8',
-              300: '#F0A0A0',
-              400: '#E56B6B',
-              500: '#DC3D3D',
-              600: '#D62828',
-              700: '#B31E1E',
-              800: '#8E1A1A',
-              900: '#711919'
-            },
-            ink: {
-              950: '#0A0A0B',
-              900: '#131315',
-              800: '#1D1E21',
-              700: '#2B2D31',
-              600: '#454850',
-              500: '#6B6F78',
-              400: '#9AA0A8',
-              300: '#C6CAD0',
-              200: '#E4E6E9',
-              100: '#F2F3F5',
-              50:  '#FAFAFB'
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    html { scroll-behavior: smooth; }
-    body { font-family: Inter, sans-serif; }
 
-    .grid-lines {
-      background-image:
-        linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
-      background-size: 56px 56px;
+  <style>
+    :root {
+      --brand-50:  #FDF4F4;
+      --brand-100: #FBE5E5;
+      --brand-200: #F7C8C8;
+      --brand-300: #F0A0A0;
+      --brand-400: #E56B6B;
+      --brand-500: #DC3D3D;
+      --brand-600: #D62828;
+      --brand-700: #B31E1E;
+      --brand-800: #8E1A1A;
+      --brand-900: #711919;
+
+      --ink-50:  #FAFAFB;
+      --ink-100: #F2F3F5;
+      --ink-200: #E4E6E9;
+      --ink-300: #C6CAD0;
+      --ink-400: #9AA0A8;
+      --ink-500: #6B6F78;
+      --ink-600: #454850;
+      --ink-700: #2B2D31;
+      --ink-800: #1D1E21;
+      --ink-900: #131315;
+      --ink-950: #0A0A0B;
     }
-    .section-label { letter-spacing: .2em; }
+
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--ink-950);
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, p, ul, figure { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    svg { display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 80rem;
+      margin: 0 auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+    @media (min-width: 1024px) {
+      .container { padding-left: 2.5rem; padding-right: 2.5rem; }
+    }
+
+    .section { padding: 6rem 0; }
+    @media (min-width: 1024px) {
+      .section { padding: 8rem 0; }
+    }
+    .section--soft { background: var(--ink-50); }
+
+    .eyebrow {
+      font-size: .75rem;
+      font-weight: 700;
+      line-height: 1.4;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+    }
+    .card-kicker {
+      font-size: .75rem;
+      font-weight: 700;
+      line-height: 1.4;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+    }
+    .meta-label {
+      font-size: .6875rem;
+      font-weight: 600;
+      line-height: 1.4;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+    }
 
     .reveal {
       opacity: 0;
@@ -80,180 +112,714 @@
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
+
+    .grid-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    /* ================= Header ================= */
+    .site-header {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 30;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+    }
+    @media (min-width: 1024px) {
+      .nav { padding: 1.5rem 2.5rem; }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      color: #fff;
+    }
+    .brand-logo {
+      width: 2.5rem;
+      height: 2.5rem;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -.025em;
+    }
+    .brand-name span {
+      font-weight: 400;
+      color: rgba(255,255,255,.5);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 2rem;
+      font-size: .875rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.7);
+    }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: #fff; }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-cta {
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: .5rem;
+      padding: .625rem 1.25rem;
+      font-size: .75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: #fff;
+      transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+    }
+    .nav-cta:hover {
+      border-color: #fff;
+      background: #fff;
+      color: var(--ink-950);
+    }
+
+    /* ================= Buttons ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      min-height: 3.5rem;
+      padding: 0 1.75rem;
+      border-radius: .5rem;
+      font-size: .875rem;
+      font-weight: 600;
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .btn-primary {
+      background: var(--brand-600);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--brand-700); }
+
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,.25);
+      color: #fff;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,.5);
+      background: rgba(255,255,255,.1);
+    }
+
+    .btn-light {
+      padding: 0 2rem;
+      background: #fff;
+      color: var(--brand-900);
+    }
+    .btn-light:hover { background: var(--brand-50); }
+
+    .btn svg {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* ================= Hero ================= */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      min-height: 88vh;
+      overflow: hidden;
+      padding: 9rem 0 5rem;
+      background: var(--ink-950);
+      color: #fff;
+    }
+    .hero .grid-lines { opacity: .7; }
+    .hero .container { position: relative; }
+
+    .hero-blob-a {
+      position: absolute;
+      top: -8rem;
+      right: -6rem;
+      width: 42rem;
+      height: 42rem;
+      border-radius: 9999px;
+      background: rgba(214, 40, 40, .25);
+      filter: blur(130px);
+      pointer-events: none;
+    }
+    .hero-blob-b {
+      position: absolute;
+      bottom: -6rem;
+      left: -10rem;
+      width: 30rem;
+      height: 30rem;
+      border-radius: 9999px;
+      background: rgba(214, 40, 40, .10);
+      filter: blur(110px);
+      pointer-events: none;
+    }
+
+    .hero-watermark {
+      position: absolute;
+      top: 50%;
+      right: 2rem;
+      width: 28rem;
+      height: 28rem;
+      transform: translateY(-50%);
+      display: none;
+      pointer-events: none;
+    }
+    @media (min-width: 1024px) {
+      .hero-watermark { display: block; }
+    }
+    @media (min-width: 1280px) {
+      .hero-watermark { right: 4rem; width: 32rem; height: 32rem; }
+    }
+
+    .hero-copy { max-width: 48rem; }
+    .hero .eyebrow {
+      font-weight: 600;
+      color: var(--brand-400);
+    }
+
+    .hero h1 {
+      margin-top: 1.75rem;
+      font-size: 3rem;
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -.04em;
+    }
+    .hero h1 .accent { color: var(--brand-500); }
+    .hero h1 br { display: none; }
+    @media (min-width: 640px) {
+      .hero h1 { font-size: 3.75rem; }
+      .hero h1 br { display: block; }
+    }
+    @media (min-width: 1024px) {
+      .hero h1 { font-size: 4.5rem; }
+    }
+    @media (min-width: 1280px) {
+      .hero h1 { font-size: 5.25rem; }
+    }
+
+    .hero-lead {
+      margin-top: 2rem;
+      max-width: 36rem;
+      font-size: 1rem;
+      line-height: 2rem;
+      color: var(--ink-300);
+    }
+    @media (min-width: 640px) {
+      .hero-lead { font-size: 1.125rem; }
+    }
+
+    .hero-actions {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hero-meta {
+      margin-top: 5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 2.5rem;
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 1.75rem;
+      font-size: .75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: var(--ink-400);
+    }
+    .hero-meta .item {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .hero-meta .dot {
+      width: .375rem;
+      height: .375rem;
+      border-radius: 9999px;
+      background: var(--brand-500);
+    }
+    .hero-meta .tagline {
+      margin-left: auto;
+      display: none;
+      text-align: right;
+    }
+    @media (min-width: 768px) {
+      .hero-meta .tagline { display: block; }
+    }
+
+    /* ================= Ventures ================= */
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+    .section-head .eyebrow { color: var(--brand-600); }
+
+    .section-title {
+      margin-top: 1.5rem;
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -.03em;
+      color: var(--ink-950);
+    }
+    @media (min-width: 640px) {
+      .section-title { font-size: 3rem; }
+    }
+
+    .section-lead {
+      width: 100%;
+      font-size: 1rem;
+      line-height: 2rem;
+      color: var(--ink-500);
+    }
+
+    .venture-grid {
+      display: grid;
+      gap: 2rem;
+    }
+    @media (min-width: 1024px) {
+      .venture-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2.5rem;
+      }
+    }
+
+    .venture {
+      border-top: 2px solid var(--ink-950);
+      padding-top: 1.75rem;
+    }
+    .venture .card-kicker { color: var(--brand-600); }
+    .venture h3 {
+      margin-top: 1.25rem;
+      font-size: 1.5rem;
+      line-height: 2rem;
+      font-weight: 600;
+      letter-spacing: -.025em;
+      color: var(--ink-950);
+    }
+    .venture-desc {
+      margin-top: 1rem;
+      line-height: 1.75rem;
+      color: var(--ink-600);
+    }
+
+    .venture .focus { margin-top: 1.5rem; }
+    .venture .focus .meta-label {
+      margin-top: 0;
+      color: var(--ink-400);
+    }
+    .venture .focus .focus-list {
+      margin-top: .5rem;
+      font-size: .875rem;
+      line-height: 1.75rem;
+      color: var(--ink-700);
+    }
+
+    .venture-link {
+      margin-top: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--ink-950);
+      transition: color .2s ease;
+    }
+    .venture-link:hover { color: var(--brand-600); }
+    .venture-link svg { width: 1rem; height: 1rem; }
+
+    /* ================= Approach ================= */
+    .approach {
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 0;
+      background: var(--ink-950);
+      color: #fff;
+    }
+    @media (min-width: 1024px) {
+      .approach { padding: 8rem 0; }
+    }
+    .approach .grid-lines { opacity: .4; }
+
+    .approach-blob {
+      position: absolute;
+      top: 0;
+      right: -6rem;
+      width: 26rem;
+      height: 26rem;
+      border-radius: 9999px;
+      background: rgba(214, 40, 40, .2);
+      filter: blur(120px);
+      pointer-events: none;
+    }
+
+    .approach .container { position: relative; }
+
+    .approach-inner {
+      display: grid;
+      gap: 3.5rem;
+    }
+    @media (min-width: 1024px) {
+      .approach-inner {
+        grid-template-columns: .9fr 1.1fr;
+        gap: 5rem;
+      }
+    }
+
+    .approach .eyebrow { color: var(--brand-400); }
+
+    .approach-title {
+      margin-top: 1.5rem;
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -.03em;
+      color: #fff;
+    }
+    @media (min-width: 640px) {
+      .approach-title { font-size: 3rem; line-height: 1; }
+    }
+
+    .approach-lead {
+      margin-top: 1.75rem;
+      max-width: 32rem;
+      line-height: 2rem;
+      color: var(--ink-300);
+    }
+
+    /* Six-slot grid (3 x 2) containing five cards */
+    .steps {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) {
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .step {
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: .75rem;
+      background: rgba(255,255,255,.03);
+      padding: 1.5rem;
+      transition: border-color .2s ease, background-color .2s ease;
+    }
+    .step:hover {
+      border-color: rgba(255,255,255,.2);
+      background: rgba(255,255,255,.06);
+    }
+    .step .num {
+      margin-top: 0;
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--brand-400);
+    }
+    .step h3 {
+      margin-top: .75rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .step .step-desc {
+      margin-top: .5rem;
+      font-size: .8125rem;
+      line-height: 1.5rem;
+      color: var(--ink-300);
+    }
+
+    /* ================= Contact ================= */
+    .contact-card {
+      overflow: hidden;
+      border-radius: 1rem;
+      background: var(--brand-800);
+      padding: 2rem;
+      color: #fff;
+    }
+    @media (min-width: 640px) {
+      .contact-card { padding: 3rem; }
+    }
+    @media (min-width: 1024px) {
+      .contact-card { padding: 4rem; }
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 2.5rem;
+    }
+    @media (min-width: 1024px) {
+      .contact-grid {
+        grid-template-columns: 1fr auto;
+        align-items: end;
+      }
+    }
+
+    .contact-card .eyebrow { color: var(--brand-200); }
+
+    .contact-card h2 {
+      margin-top: 1.5rem;
+      max-width: 42rem;
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -.03em;
+      color: #fff;
+    }
+    @media (min-width: 640px) {
+      .contact-card h2 { font-size: 3rem; }
+    }
+
+    .contact-lead {
+      margin-top: 1.5rem;
+      max-width: 36rem;
+      line-height: 2rem;
+      color: var(--brand-100);
+    }
+
+    /* ================= Footer ================= */
+    .site-footer {
+      background: var(--ink-950);
+      color: #fff;
+    }
+    .footer-inner {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+    @media (min-width: 1024px) {
+      .footer-inner { padding: 3.5rem 2.5rem; }
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+    @media (min-width: 1024px) {
+      .footer-top {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-brand { max-width: 20rem; }
+    .footer-brand-row {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .footer-logo {
+      width: 2.25rem;
+      height: 2.25rem;
+      flex-shrink: 0;
+    }
+    .footer-brand-name {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -.025em;
+    }
+    .footer-tagline {
+      margin-top: 1rem;
+      font-size: .875rem;
+      line-height: 1.5rem;
+      color: var(--ink-400);
+    }
+
+    .footer-cols {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem 4rem;
+    }
+    .footer-col .meta-label { color: var(--ink-500); }
+    .footer-col ul {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      font-size: .875rem;
+      color: var(--ink-300);
+    }
+    .footer-col a { transition: color .2s ease; }
+    .footer-col a:hover { color: #fff; }
+
+    .footer-bottom {
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 1.5rem;
+      font-size: .75rem;
+      color: var(--ink-500);
+    }
+    @media (min-width: 640px) {
+      .footer-bottom {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
   </style>
 </head>
 
-<body class="bg-white text-ink-950 antialiased">
+<body>
 
   <!-- ============ HEADER ============ -->
-  <header class="absolute inset-x-0 top-0 z-30">
-    <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10 lg:py-6" aria-label="Main navigation">
-      <a href="#home" class="flex items-center gap-3 text-white" aria-label="Gongpe Group home">
-        <!-- Clean icon only: red G + white inner mark on dark background -->
-        <svg viewBox="0 0 1000 1000" class="h-10 w-10 shrink-0" aria-hidden="true">
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#home" class="brand" aria-label="Gongpe Group home">
+        <svg viewBox="0 0 1000 1000" class="brand-logo" aria-hidden="true">
           <path fill="#D62828" d="M826 168 L700 300 L482 300 A172 172 0 0 0 482 644 L580 644 L580 762 A307 307 0 1 1 525 165 Z"/>
           <path fill="#FFFFFF" d="M450 525 L595 385 L810 385 L810 595 L665 745 L665 525 Z"/>
         </svg>
-        <span class="text-lg font-bold tracking-tight">GONGPE<span class="font-normal text-white/50"> GROUP</span></span>
+        <span class="brand-name">GONGPE<span> GROUP</span></span>
       </a>
 
-      <div class="hidden items-center gap-8 text-sm font-medium text-white/70 md:flex">
-        <a class="transition hover:text-white" href="#about">About</a>
-        <a class="transition hover:text-white" href="#ventures">Our Ventures</a>
-        <a class="transition hover:text-white" href="#approach">Our Approach</a>
-        <a class="transition hover:text-white" href="#contact">Contact</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#ventures">Our Ventures</a>
+        <a href="#approach">Our Approach</a>
+        <a href="#contact">Contact</a>
       </div>
 
-      <a href="#contact"
-         class="rounded-lg border border-white/25 px-5 py-2.5 text-xs font-semibold uppercase tracking-[.12em] text-white transition hover:border-white hover:bg-white hover:text-ink-950">
-        Get in touch
-      </a>
+      <a href="#contact" class="nav-cta">Get in touch</a>
     </nav>
   </header>
 
   <main>
 
-    <!-- ============ HERO (LOCKED) ============ -->
-    <section id="home" class="relative isolate flex min-h-[88vh] items-center overflow-hidden bg-ink-950 pt-36 pb-20 text-white">
-      <div class="grid-lines absolute inset-0 opacity-70"></div>
-      <div class="pointer-events-none absolute -right-24 -top-32 h-[42rem] w-[42rem] rounded-full bg-brand-600/25 blur-[130px]"></div>
-      <div class="pointer-events-none absolute -left-40 bottom-[-6rem] h-[30rem] w-[30rem] rounded-full bg-brand-600/10 blur-[110px]"></div>
+    <!-- ============ HERO ============ -->
+    <section id="home" class="hero">
+      <div class="grid-lines" aria-hidden="true"></div>
+      <div class="hero-blob-a" aria-hidden="true"></div>
+      <div class="hero-blob-b" aria-hidden="true"></div>
 
-      <!-- Watermark: pulled left so it sits inside the composition -->
-      <div class="pointer-events-none absolute right-8 top-1/2 hidden h-[28rem] w-[28rem] -translate-y-1/2 lg:block xl:right-16 xl:h-[32rem] xl:w-[32rem]">
-        <svg viewBox="0 0 1000 1000" class="h-full w-full" aria-hidden="true">
+      <div class="hero-watermark" aria-hidden="true">
+        <svg viewBox="0 0 1000 1000">
           <path fill="#D62828" fill-opacity="0.10" d="M826 168 L700 300 L482 300 A172 172 0 0 0 482 644 L580 644 L580 762 A307 307 0 1 1 525 165 Z"/>
           <path fill="#FFFFFF" fill-opacity="0.06" d="M450 525 L595 385 L810 385 L810 595 L665 745 L665 525 Z"/>
         </svg>
       </div>
 
-      <div class="relative mx-auto w-full max-w-7xl px-6 lg:px-10">
-        <div class="max-w-3xl">
-          <p class="section-label reveal text-xs font-semibold uppercase text-brand-400">Kathmandu, Nepal</p>
+      <div class="container">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">Kathmandu, Nepal</p>
 
-          <h1 class="reveal mt-7 text-5xl font-semibold leading-[1.06] tracking-[-0.04em] sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
-            Enabling progress<br class="hidden sm:block">
-            through <span class="text-brand-500">enterprise.</span>
+          <h1 class="reveal">
+            Enabling progress<br>
+            through <span class="accent">enterprise.</span>
           </h1>
 
-          <p class="reveal mt-8 max-w-xl text-base leading-8 text-ink-300 sm:text-lg">
+          <p class="hero-lead reveal">
             We bring expertise, technology and creativity together to build ventures that solve
             meaningful problems and create lasting value.
           </p>
 
-          <div class="reveal mt-10 flex flex-wrap gap-4">
-            <a href="#ventures"
-               class="inline-flex min-h-14 items-center justify-center rounded-lg bg-brand-600 px-7 text-sm font-semibold text-white transition hover:bg-brand-700">
-              Explore our ventures
-            </a>
-            <a href="#about"
-               class="inline-flex min-h-14 items-center justify-center rounded-lg border border-white/25 px-7 text-sm font-semibold text-white transition hover:border-white/50 hover:bg-white/10">
-              Discover Gongpe
-            </a>
+          <div class="hero-actions reveal">
+            <a href="#ventures" class="btn btn-primary">Explore our ventures</a>
+            <a href="#about" class="btn btn-ghost">Discover Gongpe</a>
           </div>
         </div>
 
-        <div class="reveal mt-20 flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-white/10 pt-7 text-xs font-semibold uppercase tracking-[.16em] text-ink-400">
-          <span class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>Expertise</span>
-          <span class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>Technology</span>
-          <span class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>Media</span>
-          <span class="ml-auto hidden text-right md:block">Built with purpose. Driven by progress.</span>
+        <div class="hero-meta reveal">
+          <span class="item"><span class="dot"></span>Expertise</span>
+          <span class="item"><span class="dot"></span>Technology</span>
+          <span class="item"><span class="dot"></span>Media</span>
+          <span class="tagline">Built with purpose. Driven by progress.</span>
         </div>
       </div>
     </section>
 
     <!-- ============ VENTURES ============ -->
-    <section id="ventures" class="bg-ink-50 py-24 lg:py-32">
-      <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <section id="ventures" class="section section--soft">
+      <div class="container">
 
-        <!-- Title on one line + description spanning full content width -->
-        <div class="reveal mb-14 flex flex-col gap-5">
+        <div class="section-head reveal">
           <div>
-            <p class="section-label text-xs font-bold uppercase text-brand-600">02 / Our ventures</p>
-            <h2 class="mt-6 text-4xl font-semibold tracking-[-.03em] text-ink-950 sm:text-5xl">
-              Different disciplines. One direction.
-            </h2>
+            <p class="eyebrow">02 / Our ventures</p>
+            <h2 class="section-title">Different disciplines. One direction.</h2>
           </div>
-          <p class="w-full text-base leading-8 text-ink-500">
+          <p class="section-lead">
             Each venture has its own focus and expertise, connected by a shared commitment to useful work and meaningful progress.
           </p>
         </div>
 
-        <!-- Division descriptions (editorial group structure, not pricing cards) -->
-        <div class="grid gap-8 lg:grid-cols-3 lg:gap-10">
+        <div class="venture-grid">
 
-          <!-- Consultants -->
-          <article class="reveal border-t-2 border-ink-950 pt-7">
-            <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-600">01 / Expertise</p>
-
-            <h3 class="mt-5 text-2xl font-semibold tracking-tight text-ink-950">
-              Gongpe Consultants
-            </h3>
-
-            <p class="mt-4 leading-7 text-ink-600">
+          <article class="venture reveal">
+            <p class="card-kicker">01 / Expertise</p>
+            <h3>Gongpe Consultants</h3>
+            <p class="venture-desc">
               Professional insight and practical guidance for organizations seeking clarity,
               stronger operations and sustainable growth.
             </p>
-
-            <div class="mt-6">
-              <p class="text-[11px] font-semibold uppercase tracking-[.18em] text-ink-400">Focus areas</p>
-              <p class="mt-2 text-sm leading-7 text-ink-700">Business advisory · Strategy · Reporting</p>
+            <div class="focus">
+              <p class="meta-label">Focus areas</p>
+              <p class="focus-list">Business advisory · Strategy · Reporting</p>
             </div>
-
-            <a href="https://consultants.gongpe.com" target="_blank" rel="noopener noreferrer"
-               class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ink-950 transition hover:text-brand-600">
+            <a href="https://consultants.gongpe.com" target="_blank" rel="noopener noreferrer" class="venture-link">
               Explore Consultants
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
           </article>
 
-          <!-- Technologies -->
-          <article class="reveal border-t-2 border-ink-950 pt-7">
-            <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-600">02 / Technology</p>
-
-            <h3 class="mt-5 text-2xl font-semibold tracking-tight text-ink-950">
-              Gongpe Technologies
-            </h3>
-
-            <p class="mt-4 leading-7 text-ink-600">
+          <article class="venture reveal">
+            <p class="card-kicker">02 / Technology</p>
+            <h3>Gongpe Technologies</h3>
+            <p class="venture-desc">
               Digital products and technology solutions designed to make complex work
               simpler, smarter and more accessible.
             </p>
-
-            <div class="mt-6">
-              <p class="text-[11px] font-semibold uppercase tracking-[.18em] text-ink-400">Featured portfolio</p>
-              <p class="mt-2 text-sm leading-7 text-ink-700">Nepal Venture · 1Pana Accounting · Audit Assist</p>
+            <div class="focus">
+              <p class="meta-label">Featured portfolio</p>
+              <p class="focus-list">Nepal Venture · 1Pana Accounting · Audit Assist</p>
             </div>
-
-            <a href="https://gongpe.com"
-               class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ink-950 transition hover:text-brand-600">
+            <a href="https://tech.gongpe.com" class="venture-link">
               Explore Technologies
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
           </article>
 
-          <!-- Media -->
-          <article class="reveal border-t-2 border-ink-950 pt-7">
-            <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-600">03 / Creativity</p>
-
-            <h3 class="mt-5 text-2xl font-semibold tracking-tight text-ink-950">
-              Gongpe Media
-            </h3>
-
-            <p class="mt-4 leading-7 text-ink-600">
+          <article class="venture reveal">
+            <p class="card-kicker">03 / Creativity</p>
+            <h3>Gongpe Media</h3>
+            <p class="venture-desc">
               Creative storytelling and media production that give ideas a voice and help
               brands connect with their audiences.
             </p>
-
-            <div class="mt-6">
-              <p class="text-[11px] font-semibold uppercase tracking-[.18em] text-ink-400">Focus areas</p>
-              <p class="mt-2 text-sm leading-7 text-ink-700">Video production · Digital content · Campaigns</p>
+            <div class="focus">
+              <p class="meta-label">Focus areas</p>
+              <p class="focus-list">Video production · Digital content · Campaigns</p>
             </div>
-
-            <a href="https://media.gongpe.com" target="_blank" rel="noopener noreferrer"
-               class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ink-950 transition hover:text-brand-600">
+            <a href="https://media.gongpe.com" target="_blank" rel="noopener noreferrer" class="venture-link">
               Explore Media
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
           </article>
 
@@ -261,48 +827,54 @@
       </div>
     </section>
 
-    <!-- ============ APPROACH ============ -->
-    <section id="approach" class="relative overflow-hidden bg-ink-950 py-24 text-white lg:py-32">
-      <div class="grid-lines absolute inset-0 opacity-40"></div>
-      <div class="pointer-events-none absolute -right-24 top-0 h-[26rem] w-[26rem] rounded-full bg-brand-600/20 blur-[120px]"></div>
+    <!-- ============ APPROACH (ORBIT: 6-SLOT GRID, 5 CARDS) ============ -->
+    <section id="approach" class="approach">
+      <div class="grid-lines" aria-hidden="true"></div>
+      <div class="approach-blob" aria-hidden="true"></div>
 
-      <div class="relative mx-auto max-w-7xl px-6 lg:px-10">
-        <div class="grid gap-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
+      <div class="container">
+        <div class="approach-inner">
 
           <div class="reveal">
-            <p class="section-label text-xs font-bold uppercase text-brand-400">03 / Our approach</p>
-            <h2 class="mt-6 text-4xl font-semibold leading-tight tracking-[-.03em] sm:text-5xl">
-              Built on clarity.<br>Focused on outcomes.
-            </h2>
-            <p class="mt-7 max-w-lg leading-8 text-ink-300">
-              We believe strong enterprises are built through sound judgment, thoughtful
-              collaboration and consistent delivery.
+            <p class="eyebrow">03 / Our approach</p>
+            <h2 class="approach-title">How an engagement runs</h2>
+            <p class="approach-lead">
+              The same five stages every time: Observe, Recognise, Build, Implement, Transform.
+              ORBIT keeps the scope visible, the work honest, and the outcome something your
+              team can keep running. The pace and duration of each stage are set by the
+              engagement, not by a fixed schedule.
             </p>
           </div>
 
-          <div class="grid gap-4 sm:grid-cols-2">
-            <div class="reveal rounded-xl border border-white/10 bg-white/[0.03] p-7 transition hover:border-white/20 hover:bg-white/[0.06]">
-              <p class="text-sm font-semibold text-brand-400">01</p>
-              <h3 class="mt-4 text-xl font-semibold">Understand</h3>
-              <p class="mt-3 text-sm leading-7 text-ink-300">We start by understanding the real needs, context and opportunities behind every challenge.</p>
+          <div class="steps">
+            <div class="step reveal">
+              <p class="num">01</p>
+              <h3>Observe</h3>
+              <p class="step-desc">We map how the work flows.</p>
             </div>
 
-            <div class="reveal rounded-xl border border-white/10 bg-white/[0.03] p-7 transition hover:border-white/20 hover:bg-white/[0.06]">
-              <p class="text-sm font-semibold text-brand-400">02</p>
-              <h3 class="mt-4 text-xl font-semibold">Shape</h3>
-              <p class="mt-3 text-sm leading-7 text-ink-300">We bring the right expertise and ideas together to shape a clear and practical direction.</p>
+            <div class="step reveal">
+              <p class="num">02</p>
+              <h3>Recognise</h3>
+              <p class="step-desc">We name what matters most.</p>
             </div>
 
-            <div class="reveal rounded-xl border border-white/10 bg-white/[0.03] p-7 transition hover:border-white/20 hover:bg-white/[0.06]">
-              <p class="text-sm font-semibold text-brand-400">03</p>
-              <h3 class="mt-4 text-xl font-semibold">Create</h3>
-              <p class="mt-3 text-sm leading-7 text-ink-300">We turn plans into services, products and experiences that serve a genuine purpose.</p>
+            <div class="step reveal">
+              <p class="num">03</p>
+              <h3>Build</h3>
+              <p class="step-desc">We design what fits.</p>
             </div>
 
-            <div class="reveal rounded-xl border border-white/10 bg-white/[0.03] p-7 transition hover:border-white/20 hover:bg-white/[0.06]">
-              <p class="text-sm font-semibold text-brand-400">04</p>
-              <h3 class="mt-4 text-xl font-semibold">Improve</h3>
-              <p class="mt-3 text-sm leading-7 text-ink-300">We learn from outcomes and keep improving the value our work creates.</p>
+            <div class="step reveal">
+              <p class="num">04</p>
+              <h3>Implement</h3>
+              <p class="step-desc">We put it to work with you.</p>
+            </div>
+
+            <div class="step reveal">
+              <p class="num">05</p>
+              <h3>Transform</h3>
+              <p class="step-desc">We hand it over, proven.</p>
             </div>
           </div>
 
@@ -310,27 +882,25 @@
       </div>
     </section>
 
-    <!-- ============ CONTACT (MUTED ACCENT RED CARD, NO LEFT BAR) ============ -->
-    <section id="contact" class="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
-      <div class="reveal overflow-hidden rounded-2xl bg-brand-800 p-8 text-white sm:p-12 lg:p-16">
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-grid">
+            <div>
+              <p class="eyebrow">04 / Contact</p>
+              <h2>Have an idea worth building?</h2>
+              <p class="contact-lead">
+                We welcome conversations with people and organizations looking to create
+                something meaningful. Tell us what you are working on.
+              </p>
+            </div>
 
-        <div class="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div>
-            <p class="section-label text-xs font-bold uppercase text-brand-200">04 / Contact</p>
-            <h2 class="mt-6 max-w-2xl text-4xl font-semibold tracking-[-.03em] text-white sm:text-5xl">
-              Have an idea worth building?
-            </h2>
-            <p class="mt-6 max-w-xl leading-8 text-brand-100">
-              We welcome conversations with people and organizations looking to create
-              something meaningful. Tell us what you are working on.
-            </p>
+            <a href="mailto:support@gongpe.com" class="btn btn-light">
+              Contact Gongpe Group
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
           </div>
-
-          <a href="mailto:support@gongpe.com"
-             class="inline-flex min-h-14 items-center justify-center gap-2 rounded-lg bg-white px-8 text-sm font-semibold text-brand-900 transition hover:bg-brand-50">
-            Contact Gongpe Group
-            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-          </a>
         </div>
       </div>
     </section>
@@ -338,46 +908,45 @@
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="bg-ink-950 text-white">
-    <div class="mx-auto max-w-7xl px-6 py-14 lg:px-10">
-      <div class="flex flex-col gap-12 lg:flex-row lg:justify-between">
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
 
-        <div class="max-w-xs">
-          <div class="flex items-center gap-3">
-            <!-- Clean icon only in footer too -->
-            <svg viewBox="0 0 1000 1000" class="h-9 w-9 shrink-0" aria-hidden="true">
+        <div class="footer-brand">
+          <div class="footer-brand-row">
+            <svg viewBox="0 0 1000 1000" class="footer-logo" aria-hidden="true">
               <path fill="#D62828" d="M826 168 L700 300 L482 300 A172 172 0 0 0 482 644 L580 644 L580 762 A307 307 0 1 1 525 165 Z"/>
               <path fill="#FFFFFF" d="M450 525 L595 385 L810 385 L810 595 L665 745 L665 525 Z"/>
             </svg>
-            <span class="text-base font-bold tracking-tight">GONGPE GROUP</span>
+            <span class="footer-brand-name">GONGPE GROUP</span>
           </div>
-          <p class="mt-4 text-sm leading-6 text-ink-400">Enabling progress through enterprise.</p>
+          <p class="footer-tagline">Enabling progress through enterprise.</p>
         </div>
 
-        <div class="flex flex-wrap gap-x-16 gap-y-10">
-          <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[.18em] text-ink-500">Explore</p>
-            <ul class="mt-4 space-y-3 text-sm text-ink-300">
-              <li><a class="transition hover:text-white" href="#about">About</a></li>
-              <li><a class="transition hover:text-white" href="#ventures">Our Ventures</a></li>
-              <li><a class="transition hover:text-white" href="#approach">Our Approach</a></li>
-              <li><a class="transition hover:text-white" href="#contact">Contact</a></li>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <p class="meta-label">Explore</p>
+            <ul>
+              <li><a href="#about">About</a></li>
+              <li><a href="#ventures">Our Ventures</a></li>
+              <li><a href="#approach">Our Approach</a></li>
+              <li><a href="#contact">Contact</a></li>
             </ul>
           </div>
 
-          <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[.18em] text-ink-500">Ventures</p>
-            <ul class="mt-4 space-y-3 text-sm text-ink-300">
-              <li><a class="transition hover:text-white" href="https://consultants.gongpe.com" target="_blank" rel="noopener noreferrer">Gongpe Consultants</a></li>
-              <li><a class="transition hover:text-white" href="https://gongpe.com">Gongpe Technologies</a></li>
-              <li><a class="transition hover:text-white" href="https://media.gongpe.com" target="_blank" rel="noopener noreferrer">Gongpe Media</a></li>
+          <div class="footer-col">
+            <p class="meta-label">Ventures</p>
+            <ul>
+              <li><a href="https://consultants.gongpe.com" target="_blank" rel="noopener noreferrer">Gongpe Consultants</a></li>
+              <li><a href="https://tech.gongpe.com">Gongpe Technologies</a></li>
+              <li><a href="https://media.gongpe.com" target="_blank" rel="noopener noreferrer">Gongpe Media</a></li>
             </ul>
           </div>
         </div>
 
       </div>
 
-      <div class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-ink-500 sm:flex-row sm:items-center sm:justify-between">
+      <div class="footer-bottom">
         <p>© <span id="year"></span> Gongpe Group. All rights reserved.</p>
         <p>Built with purpose. Driven by progress.</p>
       </div>
@@ -387,7 +956,6 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Subtle reveal on scroll
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
